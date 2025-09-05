@@ -19,32 +19,12 @@ export const loginUser = createAsyncThunk(
     }
   }
 );
-// Login API call
-// export const loginUser = createAsyncThunk(
-//   "auth/loginUser",
-//   async ({ email, password }, { rejectWithValue }) => {
-//     try {
-//       const response = await axios.post(
-//         "https://api-yeshtery.dev.meetusvr.com/v1/yeshtery/token",
-//         { email, password, isEmployee: true },
-//         { headers: { "Content-Type": "application/json" } }
-//       );
-//       return response.data;
-//     } catch (err) {
-//       return rejectWithValue(err.response.data);
-//     }
-//   }
-// );
 
 export const fetchUserInfo = createAsyncThunk(
   "auth/fetchUserInfo",
   async (token, { rejectWithValue }) => {
     try {
       const response = await axios.get("/api/user/info", {
-        // headers: {
-        //   "Content-Type": "application/json",
-        //   Authorization: `Bearer ${token}`,
-        // },
         withCredentials: true,
       });
       return response.data;
@@ -53,26 +33,6 @@ export const fetchUserInfo = createAsyncThunk(
     }
   }
 );
-// Fetch User Info API call
-// export const fetchUserInfo = createAsyncThunk(
-//   "auth/fetchUserInfo",
-//   async (token, { rejectWithValue }) => {
-//     try {
-//       const response = await axios.get(
-//         "https://api-yeshtery.dev.meetusvr.com/v1/user/info",
-//         {
-//           headers: {
-//             "Content-Type": "application/json",
-//             Authorization: `Bearer ${token}`,
-//           },
-//         }
-//       );
-//       return response.data;
-//     } catch (err) {
-//       return rejectWithValue(err.response.data);
-//     }
-//   }
-// );
 
 const authSlice = createSlice({
   name: "auth",
